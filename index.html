@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MoodSync — AI Mood Music & Task Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- RGB Orbs Background -->
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="scanlines"></div>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="logo">
+      <span class="logo-icon">◈</span>
+      <span class="logo-text">MoodSync</span>
+      <span class="logo-sub">AI</span>
+    </div>
+    <nav class="nav-tabs">
+      <button class="nav-btn active" data-tab="home">🎯 Mood</button>
+      <button class="nav-btn" data-tab="tasks">✅ Tasks</button>
+      <button class="nav-btn" data-tab="music">🎵 Music</button>
+      <button class="nav-btn" data-tab="stats">📊 Stats</button>
+    </nav>
+    <div class="header-right">
+      <div id="spotify-status" class="spotify-btn disconnected" onclick="connectSpotify()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+        Connect Spotify
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <!-- ── TAB: HOME / MOOD ── -->
+    <section id="tab-home" class="tab-content active">
+      <div class="section-hero">
+        <h1 class="hero-title">How are you <span class="rgb-text">feeling</span> right now?</h1>
+        <p class="hero-sub">AI analyzes your mood to recommend music & tasks</p>
+      </div>
+
+      <div class="mood-grid">
+        <button class="mood-card" data-mood="happy">
+          <span class="mood-emoji">😊</span>
+          <span class="mood-label">Happy</span>
+          <div class="mood-glow"></div>
+        </button>
+        <button class="mood-card" data-mood="sad">
+          <span class="mood-emoji">😢</span>
+          <span class="mood-label">Sad</span>
+          <div class="mood-glow"></div>
+        </button>
+        <button class="mood-card" data-mood="angry">
+          <span class="mood-emoji">😤</span>
+          <span class="mood-label">Angry</span>
+          <div class="mood-glow"></div>
+        </button>
+        <button class="mood-card" data-mood="anxious">
+          <span class="mood-emoji">😰</span>
+          <span class="mood-label">Anxious</span>
+          <div class="mood-glow"></div>
+        </button>
+        <button class="mood-card" data-mood="calm">
+          <span class="mood-emoji">😌</span>
+          <span class="mood-label">Calm</span>
+          <div class="mood-glow"></div>
+        </button>
+        <button class="mood-card" data-mood="energetic">
+          <span class="mood-emoji">⚡</span>
+          <span class="mood-label">Energetic</span>
+          <div class="mood-glow"></div>
+        </button>
+        <button class="mood-card" data-mood="tired">
+          <span class="mood-emoji">😴</span>
+          <span class="mood-label">Tired</span>
+          <div class="mood-glow"></div>
+        </button>
+        <button class="mood-card" data-mood="focused">
+          <span class="mood-emoji">🎯</span>
+          <span class="mood-label">Focused</span>
+          <div class="mood-glow"></div>
+        </button>
+      </div>
+
+      <!-- Language Selector -->
+      <div class="lang-selector">
+        <span class="lang-label">🌐 Music Language:</span>
+        <div class="lang-pills">
+          <button class="lang-pill active" data-lang="english">English</button>
+          <button class="lang-pill" data-lang="tamil">தமிழ்</button>
+          <button class="lang-pill" data-lang="telugu">తెలుగు</button>
+          <button class="lang-pill" data-lang="malayalam">മലയാളം</button>
+          <button class="lang-pill" data-lang="hindi">हिंदी</button>
+        </div>
+      </div>
+
+      <!-- Optional note -->
+      <div class="note-box">
+        <textarea id="mood-note" placeholder="Add a note about your mood (optional)..." rows="2"></textarea>
+        <button class="analyze-btn" id="analyzeBtn" onclick="analyzeMood()">
+          <span class="btn-text">✨ Analyze My Mood</span>
+          <div class="btn-shimmer"></div>
+        </button>
+      </div>
+
+      <!-- Results Panel -->
+      <div id="results-panel" class="results-panel hidden">
+        <div class="result-tip" id="result-tip"></div>
+        <div class="results-columns">
+          <div class="result-col">
+            <h3 class="col-title">🎵 Recommended Songs</h3>
+            <div id="music-results" class="track-list"></div>
+          </div>
+          <div class="result-col">
+            <h3 class="col-title">✅ Recommended Tasks</h3>
+            <div id="task-results" class="task-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── TAB: TASKS ── -->
+    <section id="tab-tasks" class="tab-content">
+      <div class="section-hero">
+        <h1 class="hero-title">Your <span class="rgb-text">Task</span> Board</h1>
+        <p class="hero-sub">AI-generated tasks based on your mood history</p>
+      </div>
+      <div id="tasks-board" class="tasks-board">
+        <div class="loading-pulse">Loading tasks...</div>
+      </div>
+    </section>
+
+    <!-- ── TAB: MUSIC ── -->
+    <section id="tab-music" class="tab-content">
+      <div class="section-hero">
+        <h1 class="hero-title">Music <span class="rgb-text">Explorer</span></h1>
+        <p class="hero-sub">Search and play songs from Spotify</p>
+      </div>
+
+      <div class="search-bar-wrap">
+        <input type="text" id="spotify-search-input" class="search-bar" placeholder="Search for any song, artist, album..." />
+        <button class="search-btn" onclick="searchSpotify()">🔍 Search</button>
+      </div>
+
+      <!-- Quick search pills by language -->
+      <div class="quick-search-pills">
+        <span class="qs-label">Quick Search:</span>
+        <button class="qs-pill" onclick="quickSearch('Tamil kuthu songs 2024')">Tamil Hits</button>
+        <button class="qs-pill" onclick="quickSearch('Telugu folk songs 2024')">Telugu Folk</button>
+        <button class="qs-pill" onclick="quickSearch('Malayalam melody songs')">Malayalam Melody</button>
+        <button class="qs-pill" onclick="quickSearch('Bollywood hits 2024')">Bollywood</button>
+        <button class="qs-pill" onclick="quickSearch('English pop 2024')">English Pop</button>
+      </div>
+
+      <div id="spotify-results" class="spotify-results"></div>
+
+      <!-- Now Playing -->
+      <div id="now-playing" class="now-playing hidden">
+        <div class="np-art">
+          <img id="np-img" src="" alt="album art" />
+          <div class="np-visualizer">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+        <div class="np-info">
+          <div class="np-song" id="np-song">Song Name</div>
+          <div class="np-artist" id="np-artist">Artist</div>
+        </div>
+        <div class="np-controls">
+          <audio id="preview-audio" controls></audio>
+          <a id="np-spotify-link" class="open-spotify-btn" target="_blank">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+            Open in Spotify
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── TAB: STATS ── -->
+    <section id="tab-stats" class="tab-content">
+      <div class="section-hero">
+        <h1 class="hero-title">Your Mood <span class="rgb-text">Analytics</span></h1>
+        <p class="hero-sub">Insights from your emotional journey</p>
+      </div>
+      <div id="stats-grid" class="stats-grid">
+        <div class="loading-pulse">Loading stats...</div>
+      </div>
+      <div id="mood-history" class="mood-history-list"></div>
+    </section>
+
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
